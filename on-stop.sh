@@ -5,7 +5,7 @@ then
     exit 0
 fi
 cat >&2 << 'EOF'
-Don't acknowledge the message. Are you done with exactly what the user asked for? If not continue please.
+Don't acknowledge this message. Are you done with exactly what the user asked for? If not continue please.
 EOF
 exit 2
 
