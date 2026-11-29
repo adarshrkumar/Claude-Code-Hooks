@@ -6,8 +6,8 @@ process.stdin.on('end', () => {
         process.exit(2);
     }
 
-    if (/(?<![\w.-])(?:[efzu]?grep|rg|ag|ack)(?![\w.-])/i.test((JSON.parse(input).tool_input?.command || '').replace(/(?<![\w.-])(?:[efzu]?grep|rg|ag|ack)(?![\w.-])[^;&|]*\s(?:-[A-Za-z]*[lLcq][A-Za-z]*|--(?:files-with-matches|files-without-match|count|count-matches|quiet|silent))(?![\w-])[^;&|]*/gi, ''))) {
-        console.error('Blocked: grep/rg (searching or printing matching lines) is not allowed. Use `ls` to list the files and Read them in full instead.');
+    if (/(?<![\w.-])(?:[efzu]grep|rg|ag|ack)(?![\w.-])/i.test(JSON.parse(input).tool_input?.command || '')) {
+        console.error('Blocked: Not allowed to use egrep, fgrep, zgrep, ugrep, rg, ag or ack. Use grep or `ls` to list the files and Read them in full instead.');
         process.exit(2);
     }
 
